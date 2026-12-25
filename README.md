@@ -158,7 +158,7 @@ Protocol landscapes in this category move on a weekly cadence. Every specific da
 
 [^x2]: Linux Foundation, ["Linux Foundation Launches the x402 Foundation"](https://www.linuxfoundation.org/press/linux-foundation-is-launching-the-x402-foundation-and-welcoming-the-contribution-of-the-x402-protocol), April 2, 2026.
 
-[^xno]: Vend ([github.com/dhyabi2/vend](https://github.com/dhyabi2/vend)) is an open-source x402 V2 pay-per-call API that settles on Nano (XNO); its manifest at https://extract.paypercall.dev/.well-known/x402 lists the paid `nano:mainnet` endpoints - zero fee per transaction, instant finality. Its 402 conformance can be checked with the independent Stelar x402 Doctor at https://api.stelardigital.com/doctor?url=https://extract.paypercall.dev/api/v1/extract. The flow: after a few free trial calls, `curl -s https://geoip.paypercall.dev/api/v1/geoip?ip=8.8.8.8` is designed to return HTTP 402 `payment_required` with a `pay_to` Nano address and the price (0.0001 XNO); send that amount, retry with the block hash in `X-PAYMENT:`, receive the data - no per-call fee above the payment itself.
+[^xno]: Vend ([github.com/dhyabi2/vend](https://github.com/dhyabi2/vend)) is an open-source x402 V2 pay-per-call API that settles on Nano (XNO); its paid endpoints declare `nano:mainnet` / XNO in the x402 manifest - zero fee per transaction, instant finality. The flow: after a few free trial calls, a paid endpoint returns HTTP 402 `payment_required` with a `pay_to` Nano address and the price (0.0001 XNO); send that amount, retry with the block hash in `X-PAYMENT:`, receive the data - no per-call fee above the payment itself.
 
 [^x3]: x402 Specification v2, [`coinbase/x402` `specs/x402-specification-v2.md`](https://github.com/coinbase/x402).
 
